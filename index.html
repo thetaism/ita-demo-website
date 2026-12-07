@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tin Nhanh 247 - Báo điện tử tổng hợp</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <header class="site-header">
+    <!-- Responsive top utility bar (replaces layout table) -->
+    <div class="top-utility-bar">
+      <div class="container top-utility-inner">
+        <div class="utility-meta">
+          <span>Thứ Ba, 08/12/2026</span>
+          <span aria-hidden="true">|</span>
+          <span>TP.HCM: 31°C</span>
+          <span aria-hidden="true">|</span>
+          <span>Hà Nội: 20°C</span>
+        </div>
+
+        <div class="utility-market">
+          <span>Vàng SJC: 86,5 triệu <span class="trend-up">▲ Tăng</span></span>
+          <span aria-hidden="true">|</span>
+          <span>USD: 25.410đ <span class="trend-down">▼ Giảm</span></span>
+        </div>
+
+        <div class="utility-actions">
+          <label for="quickJumpSelect" class="quick-jump-label">Chuyển nhanh:</label>
+          <select id="quickJumpSelect" class="quick-jump-select">
+            <option value="">-- Chọn mục --</option>
+            <option value="thoi-su">Thời sự</option>
+            <option value="kinh-doanh">Kinh doanh</option>
+            <option value="cong-nghe">Công nghệ</option>
+            <option value="the-thao">Thể thao</option>
+            <option value="article.html?id=1">Bài tiêu điểm</option>
+          </select>
+          <button type="button" class="quick-jump-btn" onclick="jumpCategoryFromSelect()">Đi</button>
+          <button type="button" class="utility-btn" onclick="openModal(this)">Nhận bản tin</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main header with natural DOM order -->
+    <div class="header-main">
+      <div class="container header-inner">
+        <a href="index.html" class="header-brand">
+          <span class="brand-title">TIN NHANH 247</span>
+          <span class="slogan">BÁO ĐIỆN TỬ TỔNG HỢP - CẬP NHẬT LIÊN TỤC 24/7</span>
+        </a>
+
+        <form class="header-search" role="search" onsubmit="doSearch(event)">
+          <label for="searchInput" class="sr-only">Tìm kiếm tin tức</label>
+          <input type="search" id="searchInput" name="q" placeholder="Tìm kiếm tin tức...">
+          <button type="submit" class="search-btn" aria-label="Tìm kiếm">Tìm</button>
+        </form>
+
+        <button type="button" class="header-ad-mini" onclick="openModal(this)">
+          Ưu đãi thành viên VIP 50%
+        </button>
+      </div>
+    </div>
+
+    <!-- Semantic primary navigation with keyboard-accessible dropdowns -->
+    <nav class="nav-bar" aria-label="Chuyên mục chính">
+      <ul class="container nav-list">
+        <li>
+          <button type="button" class="nav-item active" aria-pressed="true" onclick="filterNews('all', this)">Trang chủ</button>
+        </li>
+        <li class="nav-has-dropdown">
+          <button type="button" class="nav-item" aria-expanded="false" aria-haspopup="true" onclick="toggleDropdown(this); filterNews('thoi-su', this)">Thời sự ▾</button>
+          <ul class="dropdown-menu">
+            <li><button type="button" class="dropdown-link" onclick="filterNews('thoi-su', this.closest('.nav-has-dropdown').querySelector('.nav-item')); closeAllDropdowns()">Chính trị - Xã hội</button></li>
+            <li><button type="button" class="dropdown-link" onclick="filterNews('thoi-su', this.closest('.nav-has-dropdown').querySelector('.nav-item')); closeAllDropdowns()">Giao thông đô thị</button></li>
+            <li><button type="button" class="dropdown-link" onclick="filterNews('thoi-su', this.closest('.nav-has-dropdown').querySelector('.nav-item')); closeAllDropdowns()">Môi trường</button></li>
+          </ul>
+        </li>
+        <li class="nav-has-dropdown">
+          <button type="button" class="nav-item" aria-expanded="false" aria-haspopup="true" onclick="toggleDropdown(this); filterNews('kinh-doanh', this)">Kinh doanh ▾</button>
+          <ul class="dropdown-menu">
+            <li><button type="button" class="dropdown-link" onclick="filterNews('kinh-doanh', this.closest('.nav-has-dropdown').querySelector('.nav-item')); closeAllDropdowns()">Chứng khoán</button></li>
+            <li><button type="button" class="dropdown-link" onclick="filterNews('kinh-doanh', this.closest('.nav-has-dropdown').querySelector('.nav-item')); closeAllDropdowns()">Bất động sản</button></li>
+            <li><button type="button" class="dropdown-link" onclick="filterNews('kinh-doanh', this.closest('.nav-has-dropdown').querySelector('.nav-item')); closeAllDropdowns()">Xuất nhập khẩu</button></li>
+          </ul>
+        </li>
+        <li><button type="button" class="nav-item" aria-pressed="false" onclick="filterNews('cong-nghe', this)">Công nghệ</button></li>
+        <li><button type="button" class="nav-item" aria-pressed="false" onclick="filterNews('the-thao', this)">Thể thao</button></li>
+        <li><button type="button" class="nav-item" aria-pressed="false" onclick="filterNews('doi-song', this)">Đời sống</button></li>
+        <li><button type="button" class="nav-item" aria-pressed="false" onclick="filterNews('giai-tri', this)">Giải trí</button></li>
+        <li><a href="article.html?id=1" class="nav-item">Tin đặc biệt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Breaking news ticker with non-flashing badge and Pause/Resume button -->
+  <div class="ticker-wrap" id="breakingTicker" role="region" aria-label="Tin nóng mới cập nhật">
+    <div class="container ticker-inner">
+      <span class="ticker-badge">TIN NÓNG</span>
+      <div class="ticker-track">
+        <div class="ticker-content">
+          TP.HCM tăng cường 17 tuyến xe buýt điện gom khách cho Metro số 1 • Giá cà phê nội địa vượt mốc kỷ lục mới trong đầu tháng 12 • Cảnh báo triều cường dâng cao tại khu vực Nam Bộ vào chiều tối nay • Nhiều đại học công bố phương án tuyển sinh sớm 2027
+        </div>
+      </div>
+      <button type="button" class="ticker-pause-btn" id="tickerToggleBtn" aria-pressed="false" onclick="toggleTicker()">Tạm dừng tin chạy</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Ad slot with reserved aspect-ratio & height (prevents CLS) -->
+    <div class="ad-slot" role="region" aria-label="Quảng cáo thành viên VIP">
+      <a href="#promo" class="ad-slot-link" onclick="openModal(this); return false;">
+        <img src="images/ad-banner-final-v3.svg" width="728" height="90" alt="Siêu ưu đãi cuối năm - Giảm đến 50% gói thành viên VIP đọc báo không quảng cáo. Đăng ký ngay">
+      </a>
+    </div>
+
+    <div class="page-grid">
+      <main id="main-content" tabindex="-1" class="main-col">
+        <h1 class="page-main-heading">Tin tức nổi bật hôm nay</h1>
+
+        <!-- Accessible Hero Carousel with pause, prev/next, and slide buttons -->
+        <section class="hero-box" aria-labelledby="hero-section-heading" aria-roledescription="carousel">
+          <h2 id="hero-section-heading" class="sr-only">Tin tiêu điểm</h2>
+
+          <article class="hero-slide active" aria-roledescription="slide" aria-label="Tin tiêu điểm 1 trên 3">
+            <div class="hero-img-wrap">
+              <img src="images/metro-hcmc.svg" alt="Minh họa tuyến đường sắt đô thị Metro số 1 trên cao và xe buýt điện tại TP.HCM">
+            </div>
+            <div class="hero-overlay">
+              <span class="hero-cat">THỜI SỰ</span>
+              <h3 class="hero-title">
+                <a href="article.html?id=1">TP.HCM mở rộng mạng lưới xe buýt điện kết nối tuyến Metro số 1 dịp cuối năm 2026</a>
+              </h3>
+              <p class="hero-desc">Hàng chục phương tiện chạy điện mới chính thức được đưa vào vận hành nhằm giảm ùn tắc cửa ngõ phía Đông và khuyến khích người dân sử dụng giao thông công cộng.</p>
+            </div>
+          </article>
+
+          <article class="hero-slide" aria-roledescription="slide" aria-label="Tin tiêu điểm 2 trên 3">
+            <div class="hero-img-wrap">
+              <img src="images/coffee-export.svg" alt="Minh họa hạt cà phê và biểu đồ mũi tên tăng trưởng xuất khẩu cà phê Việt Nam">
+            </div>
+            <div class="hero-overlay">
+              <span class="hero-cat">KINH DOANH</span>
+              <h3 class="hero-title">
+                <a href="article.html?id=2">Xuất khẩu cà phê Việt Nam lập kỷ lục mới, giá nông sản biến động mạnh</a>
+              </h3>
+              <p class="hero-desc">Kim ngạch xuất khẩu cà phê tăng trưởng vượt dự báo nhờ nhu cầu cao tại thị trường châu Âu và châu Á.</p>
+            </div>
+          </article>
+
+          <article class="hero-slide" aria-roledescription="slide" aria-label="Tin tiêu điểm 3 trên 3">
+            <div class="hero-img-wrap">
+              <img src="images/ai-city.svg" alt="Minh họa vi mạch trí tuệ nhân tạo kết nối hệ thống quản lý đô thị thông minh">
+            </div>
+            <div class="hero-overlay">
+              <span class="hero-cat">CÔNG NGHỆ</span>
+              <h3 class="hero-title">
+                <a href="article.html?id=3">Doanh nghiệp công nghệ trong nước đẩy mạnh ứng dụng AI vào quản lý đô thị</a>
+              </h3>
+              <p class="hero-desc">Hệ thống camera thông minh và phân tích dữ liệu thời gian thực giúp tối ưu điều tiết giao thông tại các thành phố lớn.</p>
+            </div>
+          </article>
+
+          <div class="carousel-controls">
+            <div class="carousel-nav-group">
+              <button type="button" class="carousel-btn" onclick="prevSlide()" aria-label="Tin tiêu điểm trước">‹ Trước</button>
+              <button type="button" class="carousel-btn" onclick="nextSlide()" aria-label="Tin tiêu điểm tiếp theo">Sau ›</button>
+              <button type="button" class="carousel-btn" id="carouselPauseBtn" aria-pressed="false" onclick="toggleCarouselAutoplay()">Tạm dừng chuyển ảnh</button>
+            </div>
+            <div class="carousel-dots" role="group" aria-label="Chọn tin tiêu điểm">
+              <button type="button" class="c-dot active" aria-label="Xem tin tiêu điểm 1" aria-current="true" onclick="goSlide(0)">1</button>
+              <button type="button" class="c-dot" aria-label="Xem tin tiêu điểm 2" aria-current="false" onclick="goSlide(1)">2</button>
+              <button type="button" class="c-dot" aria-label="Xem tin tiêu điểm 3" aria-current="false" onclick="goSlide(2)">3</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Latest News Section -->
+        <section aria-labelledby="latest-news-heading">
+          <div class="section-bar">
+            <h2 id="latest-news-heading" class="section-heading">Tin tức mới nhất</h2>
+            <div class="filter-tabs" role="group" aria-label="Lọc tin theo chuyên mục">
+              <button type="button" class="filter-tab active" aria-pressed="true" onclick="filterNews('all', this)">Tất cả</button>
+              <button type="button" class="filter-tab" aria-pressed="false" onclick="filterNews('thoi-su', this)">Thời sự</button>
+              <button type="button" class="filter-tab" aria-pressed="false" onclick="filterNews('kinh-doanh', this)">Kinh doanh</button>
+              <button type="button" class="filter-tab" aria-pressed="false" onclick="filterNews('cong-nghe', this)">Công nghệ</button>
+              <button type="button" class="filter-tab" aria-pressed="false" onclick="filterNews('the-thao', this)">Thể thao</button>
+            </div>
+          </div>
+
+          <div id="filterStatus" class="live-status" role="status" aria-live="polite"></div>
+
+          <div class="news-grid" id="newsGrid">
+            <article class="news-card" data-cat="kinh-doanh">
+              <img src="images/coffee-export.svg" alt="Minh họa hạt cà phê và xu hướng tăng trưởng xuất khẩu cà phê">
+              <div class="news-card-body">
+                <div class="meta-row">KINH DOANH • 08/12/2026 • 12 phút trước</div>
+                <h3 class="news-card-title">
+                  <a href="article.html?id=2">Xuất khẩu cà phê Việt Nam lập kỷ lục mới, giá nông sản tiếp tục biến động mạnh</a>
+                </h3>
+                <p>Nguồn cung toàn cầu thắt chặt khiến giá cà phê Robusta duy trì ở mức cao, mang lại doanh thu kỷ lục cho các hợp tác xã Tây Nguyên.</p>
+                <a class="more-link" href="article.html?id=2">Đọc tiếp <span class="sr-only">bài Xuất khẩu cà phê Việt Nam lập kỷ lục mới</span> »</a>
+              </div>
+            </article>
+
+            <article class="news-card" data-cat="cong-nghe">
+              <img src="images/ai-city.svg" alt="Minh họa chip trí tuệ nhân tạo phục vụ quản lý đô thị thông minh">
+              <div class="news-card-body">
+                <div class="meta-row">CÔNG NGHỆ • 08/12/2026 • 35 phút trước</div>
+                <h3 class="news-card-title">
+                  <a href="article.html?id=3">Các doanh nghiệp công nghệ trong nước đẩy mạnh ứng dụng trí tuệ nhân tạo vào quản lý đô thị</a>
+                </h3>
+                <p>Nhiều giải pháp phân tích hình ảnh và dự báo lưu lượng phương tiện đã được thử nghiệm thành công tại các trục đường huyết mạch.</p>
+                <a class="more-link" href="article.html?id=3">Đọc tiếp <span class="sr-only">bài Ứng dụng trí tuệ nhân tạo vào quản lý đô thị</span> »</a>
+              </div>
+            </article>
+
+            <article class="news-card" data-cat="the-thao">
+              <img src="images/football.svg" alt="Minh họa sân bóng đá và áo đấu đỏ sao vàng của đội tuyển Việt Nam">
+              <div class="news-card-body">
+                <div class="meta-row">THỂ THAO • 08/12/2026 • 1 giờ trước</div>
+                <h3 class="news-card-title">
+                  <a href="article.html?id=4">Đội tuyển Việt Nam tích cực chuẩn bị cho giải đấu khu vực với nhiều gương mặt trẻ</a>
+                </h3>
+                <p>Ban huấn luyện ưu tiên rèn chiến thuật chuyển đổi trạng thái nhanh và tăng cường thể lực trong giai đoạn tập huấn cuối cùng.</p>
+                <a class="more-link" href="article.html?id=4">Đọc tiếp <span class="sr-only">bài Đội tuyển Việt Nam chuẩn bị cho giải đấu khu vực</span> »</a>
+              </div>
+            </article>
+
+            <article class="news-card" data-cat="doi-song">
+              <img src="images/flood-weather.svg" alt="Minh họa mưa lớn và đường phố bị ngập nước do triều cường">
+              <div class="news-card-body">
+                <div class="meta-row">ĐỜI SỐNG • 08/12/2026 • 2 giờ trước</div>
+                <h3 class="news-card-title">
+                  <a href="article.html?id=5">Cảnh báo triều cường kết hợp mưa trái mùa gây ngập cục bộ nhiều tuyến đường ven sông</a>
+                </h3>
+                <p>Cơ quan khí tượng khuyến cáo người dân hạn chế di chuyển qua các khu vực trũng thấp vào khung giờ cao điểm chiều tối.</p>
+                <a class="more-link" href="article.html?id=5">Đọc tiếp <span class="sr-only">bài Cảnh báo triều cường kết hợp mưa trái mùa</span> »</a>
+              </div>
+            </article>
+
+            <article class="news-card" data-cat="giai-tri">
+              <img src="images/music-fest.svg" alt="Minh họa sân khấu lễ hội âm nhạc ngoài trời với ánh sáng và khán giả">
+              <div class="news-card-body">
+                <div class="meta-row">GIẢI TRÍ • 07/12/2026 • 4 giờ trước</div>
+                <h3 class="news-card-title">
+                  <a href="article.html?id=6">Lễ hội âm nhạc cuối năm tại trung tâm thành phố thu hút hàng chục nghìn khán giả</a>
+                </h3>
+                <p>Sân khấu ngoài trời quy tụ nhiều nghệ sĩ trong và ngoài nước với các màn trình diễn ánh sáng công nghệ cao kéo dài suốt 3 đêm.</p>
+                <a class="more-link" href="article.html?id=6">Đọc tiếp <span class="sr-only">bài Lễ hội âm nhạc cuối năm tại trung tâm thành phố</span> »</a>
+              </div>
+            </article>
+
+            <article class="news-card" data-cat="thoi-su">
+              <img src="images/university.svg" alt="Minh họa khuôn viên trường đại học và mũ tốt nghiệp">
+              <div class="news-card-body">
+                <div class="meta-row">GIÁO DỤC • 07/12/2026 • 5 giờ trước</div>
+                <h3 class="news-card-title">
+                  <a href="article.html?id=7">Nhiều trường đại học công bố phương án tuyển sinh sớm năm 2027 với các ngành công nghệ mới</a>
+                </h3>
+                <p>Các phương thức đánh giá năng lực và xét tuyển kết hợp chứng chỉ quốc tế tiếp tục được điều chỉnh để tăng tính minh bạch.</p>
+                <a class="more-link" href="article.html?id=7">Đọc tiếp <span class="sr-only">bài Phương án tuyển sinh đại học sớm năm 2027</span> »</a>
+              </div>
+            </article>
+          </div>
+
+          <nav class="pagination" aria-label="Phân trang danh sách bài viết">
+            <button type="button" class="page-btn active" aria-current="page" onclick="selectPage(1, this)">1</button>
+            <button type="button" class="page-btn" onclick="selectPage(2, this)">2</button>
+            <button type="button" class="page-btn" onclick="selectPage(3, this)">3</button>
+            <button type="button" class="page-btn" aria-label="Trang kế tiếp" onclick="selectPage(2, this)">Sau ›</button>
+          </nav>
+        </section>
+
+        <!-- Accessible Video Bulletin Box (No autoplay flash, native controls, captions + transcript) -->
+        <section class="video-box" aria-labelledby="video-section-heading">
+          <h2 id="video-section-heading" class="video-heading">Bản tin truyền hình 247</h2>
+          <div class="fake-player" id="videoCanvas">
+            <div class="fake-player-title" id="videoStatusText">ĐÃ TẠM DỪNG: Toàn cảnh giao thông đô thị cuối năm</div>
+            <div class="fake-player-sub" id="videoCaptionBar">[Phụ đề]: Các tuyến xe buýt điện kết nối nhà ga Metro số 1 đang tăng tần suất phục vụ giờ cao điểm cuối năm.</div>
+          </div>
+          <div class="player-controls">
+            <button type="button" class="ctrl-icon" id="videoPlayBtn" aria-pressed="false" onclick="toggleFakeVideo()">▶ Phát</button>
+            <button type="button" class="ctrl-icon" id="videoMuteBtn" aria-pressed="false" onclick="toggleFakeMute()">🔊 Tắt tiếng</button>
+            <div class="progress-bar" role="progressbar" aria-label="Tiến độ bản tin" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" id="videoProgress"></div>
+            </div>
+            <span>01:14 / 03:40</span>
+          </div>
+          <details class="video-transcript">
+            <summary>Xem bản chép lời (Transcript) bản tin</summary>
+            <p>Bản tin tổng hợp tình hình giao thông tại TP.HCM dịp cuối năm 2026: 17 tuyến xe buýt điện gom khách kết nối trực tiếp tuyến Metro số 1 được tăng cường chuyến vào khung giờ cao điểm sáng và chiều, giúp hành khách di chuyển thuận tiện hơn vào trung tâm thành phố.</p>
+          </details>
+        </section>
+
+        <!-- Accessible Chart Section with patterns, direct labels, and text explanation -->
+        <section class="chart-box" aria-labelledby="chart-section-heading">
+          <h2 id="chart-section-heading" class="widget-head">Biểu đồ chứng khoán &amp; tăng trưởng</h2>
+          <img src="images/vnindex-chart.svg" alt="Biểu đồ đường từ tháng 7 đến tháng 12: đường liền màu xanh lá biểu thị nhóm cổ phiếu tăng trưởng đi lên liên tục; đường nét đứt màu đỏ biểu thị nhóm cổ phiếu suy giảm đi xuống cùng kỳ.">
+          <p class="chart-note">
+            Đường nét liền có chấm vuông (màu xanh lá) thể hiện nhóm cổ phiếu tăng trưởng; đường nét đứt có chấm tròn (màu đỏ) thể hiện nhóm suy giảm.
+            <a href="article.html?id=2">Xem báo cáo thị trường và nông sản đầy đủ</a>.
+          </p>
+        </section>
+      </main>
+
+      <!-- SIDEBAR -->
+      <aside class="side-col" aria-label="Tin đọc nhiều và tiện ích">
+        <section class="widget" aria-labelledby="trending-heading">
+          <h2 id="trending-heading" class="widget-head">Đọc nhiều nhất</h2>
+          <ol class="trend-list">
+            <li>
+              <a class="trend-item" href="article.html?id=1">
+                <span class="trend-num" aria-hidden="true">1</span>
+                <span class="trend-text">TP.HCM mở rộng mạng lưới xe buýt điện kết nối tuyến Metro số 1</span>
+              </a>
+            </li>
+            <li>
+              <a class="trend-item" href="article.html?id=5">
+                <span class="trend-num" aria-hidden="true">2</span>
+                <span class="trend-text">Cảnh báo triều cường kết hợp mưa trái mùa gây ngập nhiều tuyến đường</span>
+              </a>
+            </li>
+            <li>
+              <a class="trend-item" href="article.html?id=2">
+                <span class="trend-num" aria-hidden="true">3</span>
+                <span class="trend-text">Xuất khẩu cà phê Việt Nam lập kỷ lục mới đầu tháng 12</span>
+              </a>
+            </li>
+            <li>
+              <a class="trend-item" href="article.html?id=4">
+                <span class="trend-num" aria-hidden="true">4</span>
+                <span class="trend-text">Đội tuyển Việt Nam triệu tập nhiều gương mặt trẻ chuẩn bị giải khu vực</span>
+              </a>
+            </li>
+            <li>
+              <a class="trend-item" href="article.html?id=7">
+                <span class="trend-num" aria-hidden="true">5</span>
+                <span class="trend-text">Các trường đại học công bố phương án tuyển sinh sớm năm 2027</span>
+              </a>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Accessible Market Data Table with caption, thead, scope, and text trend indicators -->
+        <section class="widget" aria-labelledby="market-heading">
+          <h2 id="market-heading" class="widget-head">Giá vàng &amp; tỷ giá hôm nay</h2>
+          <div class="table-scroll">
+            <table class="market-table">
+              <caption>Bảng giá vàng (nghìn đồng/lượng) và tỷ giá ngoại tệ (VND) cập nhật 08/12/2026</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Loại</th>
+                  <th scope="col">Mua vào</th>
+                  <th scope="col">Bán ra</th>
+                  <th scope="col">Xu hướng</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Vàng SJC</th>
+                  <td>84.000</td>
+                  <td>86.500</td>
+                  <td><span class="trend-up">▲ Tăng</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Vàng nhẫn 9999</th>
+                  <td>83.200</td>
+                  <td>84.700</td>
+                  <td><span class="trend-up">▲ Tăng</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">USD (VCB)</th>
+                  <td>25.160</td>
+                  <td>25.410</td>
+                  <td><span class="trend-down">▼ Giảm</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">EUR (VCB)</th>
+                  <td>26.310</td>
+                  <td>27.490</td>
+                  <td><span class="trend-down">▼ Giảm</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-legend">Ký hiệu: ▲ Tăng giá | ▼ Giảm giá</p>
+        </section>
+
+        <!-- Accessible Newsletter Form -->
+        <section class="widget" aria-labelledby="newsletter-heading">
+          <h2 id="newsletter-heading" class="widget-head">Đăng ký nhận tin nóng</h2>
+          <p class="form-intro">Các trường có dấu (*) là bắt buộc.</p>
+          <form id="newsletterForm" onsubmit="submitNewsletter(event)" novalidate>
+            <div id="subError" class="error-msg" role="alert" aria-live="assertive"></div>
+
+            <div class="form-field">
+              <label for="subName" class="form-label">Họ và tên *</label>
+              <input type="text" id="subName" name="fullName" class="form-input" autocomplete="name" required aria-describedby="subError">
+            </div>
+
+            <div class="form-field">
+              <label for="subEmail" class="form-label">Địa chỉ email *</label>
+              <input type="email" id="subEmail" name="email" class="form-input" autocomplete="email" required aria-describedby="subEmailHelp subError">
+              <p id="subEmailHelp" class="field-help">Ví dụ: bandoc@example.com</p>
+            </div>
+
+            <div class="form-field">
+              <label for="subCaptcha" class="form-label">Mã xác nhận *</label>
+              <div class="captcha-row">
+                <img src="images/captcha-code.svg" alt="Hình mã xác nhận gồm 5 ký tự: 7 K 9 M 2">
+                <input type="text" id="subCaptcha" name="captcha" class="form-input" required aria-describedby="subCaptchaHelp subError">
+              </div>
+              <p id="subCaptchaHelp" class="field-help">Nhập 5 ký tự trong hình (hoặc mã văn bản thay thế: 7K9M2).</p>
+            </div>
+
+            <button type="submit" class="primary-btn">Đăng ký ngay</button>
+          </form>
+        </section>
+
+        <!-- Accessible Poll Form with fieldset, legend, and explicit labels -->
+        <section class="widget" aria-labelledby="poll-heading">
+          <h2 id="poll-heading" class="widget-head">Thăm dò ý kiến</h2>
+          <form onsubmit="submitPoll(event)">
+            <fieldset class="poll-fieldset">
+              <legend class="poll-legend">Bạn có dự định sử dụng Metro và xe buýt điện để đi làm hằng ngày không?</legend>
+              <div class="poll-option">
+                <input type="radio" id="poll-1" name="poll" value="1">
+                <label for="poll-1">Có, chắc chắn sẽ đi thường xuyên</label>
+              </div>
+              <div class="poll-option">
+                <input type="radio" id="poll-2" name="poll" value="2">
+                <label for="poll-2">Thỉnh thoảng vào cuối tuần</label>
+              </div>
+              <div class="poll-option">
+                <input type="radio" id="poll-3" name="poll" value="3">
+                <label for="poll-3">Chưa tiện tuyến gần nhà</label>
+              </div>
+            </fieldset>
+            <button type="submit" class="primary-btn" style="margin-top: 8px;">Biểu quyết</button>
+            <div id="pollResult" class="poll-result" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Semantic Footer with high contrast & >= 44x44px social links -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h2 class="footer-heading">BÁO ĐIỆN TỬ TIN NHANH 247</h2>
+        <p>Cơ quan chủ quản: Tập đoàn Truyền thông Mẫu Việt Nam (Nội dung giả lập phục vụ kiểm thử).</p>
+        <p>Địa chỉ: Quận 1, TP. Hồ Chí Minh. Điện thoại: (028) 3800 0247.</p>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">LIÊN KẾT NHANH</h2>
+        <div class="footer-links">
+          <a href="#dieu-khoan">Điều khoản</a>
+          <a href="#bao-mat">Bảo mật</a>
+          <a href="#quang-cao">Quảng cáo</a>
+          <a href="#lien-he">Liên hệ</a>
+        </div>
+        <div class="social-icons" aria-label="Mạng xã hội của Tin Nhanh 247">
+          <a href="#rss" class="social-icon-link">RSS</a>
+          <a href="#facebook" class="social-icon-link">Facebook</a>
+          <a href="#youtube" class="social-icon-link">YouTube</a>
+          <a href="#tiktok" class="social-icon-link">TikTok</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">BẢN QUYỀN</h2>
+        <p>© 2026 Tin Nhanh 247. Toàn bộ nội dung bài viết chỉ mang tính minh họa cho trang web tin tức tĩnh.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Modal Dialog with focus trap, Escape key close, and aria-modal -->
+  <div class="modal-backdrop" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close-x" id="modalCloseBtn" aria-label="Đóng hộp thoại" onclick="closeModal()">×</button>
+      <h2 id="modalTitle" class="modal-title">Nhận bản tin độc quyền 247</h2>
+      <p class="modal-text">Đăng ký ngay để không bỏ lỡ tin tức nóng hổi mỗi sáng và nhận ưu đãi giảm 50% gói thành viên đọc báo không quảng cáo.</p>
+      <form onsubmit="submitModalEmail(event)" novalidate>
+        <div id="modalError" class="error-msg" role="alert" aria-live="assertive"></div>
+        <div class="form-field">
+          <label for="modalEmail" class="form-label">Địa chỉ email của bạn *</label>
+          <input type="email" id="modalEmail" name="modalEmail" class="form-input" autocomplete="email" required aria-describedby="modalError">
+        </div>
+        <button type="submit" class="primary-btn">Nhận ưu đãi ngay</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

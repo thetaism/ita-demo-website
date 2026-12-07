@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết bài viết - Tin Nhanh 247</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Chuyển đến nội dung bài viết</a>
+
+  <header class="site-header">
+    <div class="top-utility-bar">
+      <div class="container top-utility-inner">
+        <div class="utility-meta">
+          <span>Thứ Ba, 08/12/2026</span>
+          <span aria-hidden="true">|</span>
+          <span>TP.HCM: 31°C</span>
+        </div>
+        <div class="utility-actions">
+          <a href="index.html">« Quay lại trang chủ</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container header-inner">
+        <a href="index.html" class="header-brand">
+          <span class="brand-title">TIN NHANH 247</span>
+          <span class="slogan">BÁO ĐIỆN TỬ TỔNG HỢP - CẬP NHẬT LIÊN TỤC 24/7</span>
+        </a>
+
+        <form class="header-search" role="search" onsubmit="doSearch(event)">
+          <label for="searchInput" class="sr-only">Tìm kiếm bài viết</label>
+          <input type="search" id="searchInput" name="q" placeholder="Tìm bài viết...">
+          <button type="submit" class="search-btn" aria-label="Tìm kiếm">Tìm</button>
+        </form>
+
+        <button type="button" class="header-ad-mini" onclick="openModal(this)">
+          Đăng ký thành viên VIP
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-bar" aria-label="Chuyên mục chính">
+      <ul class="container nav-list">
+        <li><a href="index.html" class="nav-item">Trang chủ</a></li>
+        <li><a href="index.html#latest-news-heading" class="nav-item">Thời sự</a></li>
+        <li><a href="index.html#latest-news-heading" class="nav-item">Kinh doanh</a></li>
+        <li><a href="index.html#latest-news-heading" class="nav-item">Công nghệ</a></li>
+        <li><a href="index.html#latest-news-heading" class="nav-item">Thể thao</a></li>
+        <li><a href="index.html#latest-news-heading" class="nav-item">Đời sống</a></li>
+        <li><a href="index.html#latest-news-heading" class="nav-item">Giải trí</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="page-grid">
+      <main id="main-content" tabindex="-1" class="main-col">
+        <article class="article-container">
+          <nav class="breadcrumb" aria-label="Đường dẫn vị trí">
+            <a href="index.html">Trang chủ</a> › <span id="artBreadcrumb" aria-current="page">Tin tức</span>
+          </nav>
+
+          <h1 class="article-headline" id="artTitle">Đang tải bài viết...</h1>
+          <div class="article-byline" id="artMeta">Thứ Ba, 08/12/2026 | Nhóm phóng viên</div>
+          <p class="article-lead" id="artLead"></p>
+
+          <figure class="article-figure">
+            <img id="artImage" class="article-img" src="images/metro-hcmc.svg" alt="Hình ảnh minh họa bài viết">
+            <figcaption class="img-caption" id="artCaption">Ảnh minh họa.</figcaption>
+          </figure>
+
+          <div class="article-body" id="artBody"></div>
+
+          <div class="share-bar">
+            <span>Chia sẻ bài viết:</span>
+            <button type="button" class="share-btn" onclick="shareFeedback('Đã chia sẻ bài viết lên mạng xã hội.')">Chia sẻ Facebook</button>
+            <button type="button" class="share-btn" onclick="shareFeedback('Đã sao chép đường dẫn bài viết.')">Sao chép liên kết</button>
+            <button type="button" class="share-btn" onclick="window.print()">In bài viết</button>
+            <span id="shareStatus" class="live-status" role="status" aria-live="polite" style="margin-bottom:0;"></span>
+          </div>
+        </article>
+
+        <section class="comment-section" aria-labelledby="comment-heading">
+          <h2 id="comment-heading" class="widget-head">Ý kiến bạn đọc (2)</h2>
+          <form onsubmit="postComment(event)" novalidate>
+            <div id="commentError" class="error-msg" role="alert" aria-live="assertive"></div>
+
+            <div class="form-field">
+              <label for="cmtName" class="form-label">Tên của bạn *</label>
+              <input type="text" id="cmtName" name="author" class="form-input" autocomplete="name" required aria-describedby="commentError">
+            </div>
+
+            <div class="form-field">
+              <label for="cmtText" class="form-label">Nội dung bình luận *</label>
+              <textarea id="cmtText" name="comment" class="form-input" rows="3" required aria-describedby="commentError"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="cmtCaptcha" class="form-label">Mã xác nhận *</label>
+              <div class="captcha-row">
+                <img src="images/captcha-code.svg" alt="Hình mã xác nhận gồm 5 ký tự: 7 K 9 M 2">
+                <input type="text" id="cmtCaptcha" name="captcha" class="form-input" required aria-describedby="cmtCaptchaHelp commentError">
+              </div>
+              <p id="cmtCaptchaHelp" class="field-help">Nhập 5 ký tự trong hình (mã thay thế dạng chữ: 7K9M2).</p>
+            </div>
+
+            <button type="submit" class="primary-btn" style="max-width: 200px;">Gửi bình luận</button>
+            <div id="commentStatus" class="poll-result" role="status" aria-live="polite"></div>
+          </form>
+
+          <div id="commentList" style="margin-top: 16px;">
+            <article class="comment-item">
+              <div class="comment-author">Minh Tuấn • 18 phút trước</div>
+              <p class="comment-text">Thông tin rất hữu ích, mong hạ tầng sớm đồng bộ để người dân đi lại thuận tiện hơn.</p>
+            </article>
+            <article class="comment-item">
+              <div class="comment-author">Lan Anh • 42 phút trước</div>
+              <p class="comment-text">Cuối năm đường đông quá, có thêm phương tiện công cộng kết nối thì quá tốt.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <aside class="side-col" aria-label="Bài viết liên quan và quảng cáo">
+        <section class="widget" aria-labelledby="related-heading">
+          <h2 id="related-heading" class="widget-head">Bài viết liên quan</h2>
+          <ul class="trend-list">
+            <li>
+              <a class="trend-item" href="article.html?id=1">
+                <span class="trend-num" aria-hidden="true">»</span>
+                <span class="trend-text">TP.HCM mở rộng mạng lưới xe buýt điện kết nối tuyến Metro số 1</span>
+              </a>
+            </li>
+            <li>
+              <a class="trend-item" href="article.html?id=2">
+                <span class="trend-num" aria-hidden="true">»</span>
+                <span class="trend-text">Xuất khẩu cà phê Việt Nam lập kỷ lục mới đầu tháng 12</span>
+              </a>
+            </li>
+            <li>
+              <a class="trend-item" href="article.html?id=3">
+                <span class="trend-num" aria-hidden="true">»</span>
+                <span class="trend-text">Doanh nghiệp công nghệ ứng dụng AI vào quản lý đô thị</span>
+              </a>
+            </li>
+            <li>
+              <a class="trend-item" href="article.html?id=5">
+                <span class="trend-num" aria-hidden="true">»</span>
+                <span class="trend-text">Cảnh báo triều cường kết hợp mưa trái mùa gây ngập cục bộ</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="widget" aria-labelledby="sidebar-ad-heading">
+          <h2 id="sidebar-ad-heading" class="widget-head">Quảng cáo</h2>
+          <a href="#promo" onclick="openModal(this); return false;">
+            <img src="images/ad-banner-final-v3.svg" width="728" height="90" alt="Siêu ưu đãi cuối năm - Giảm đến 50% gói thành viên VIP đọc báo không quảng cáo">
+          </a>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Tin Nhanh 247 - Báo điện tử tổng hợp (phiên bản đã chuẩn hóa khả năng tiếp cận WCAG 2.2 AA).</p>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close-x" id="modalCloseBtn" aria-label="Đóng hộp thoại" onclick="closeModal()">×</button>
+      <h2 id="modalTitle" class="modal-title">Nhận bản tin độc quyền 247</h2>
+      <p class="modal-text">Đăng ký ngay để nhận bản tin sáng mỗi ngày.</p>
+      <form onsubmit="submitModalEmail(event)" novalidate>
+        <div id="modalError" class="error-msg" role="alert" aria-live="assertive"></div>
+        <div class="form-field">
+          <label for="modalEmail" class="form-label">Địa chỉ email của bạn *</label>
+          <input type="email" id="modalEmail" name="modalEmail" class="form-input" autocomplete="email" required aria-describedby="modalError">
+        </div>
+        <button type="submit" class="primary-btn">Nhận ưu đãi ngay</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 260">
+  <rect width="500" height="260" fill="#ffffff" stroke="#666666"/>
+  <g stroke="#d9d9d9" stroke-width="1">
+    <line x1="40" y1="45" x2="465" y2="45"/>
+    <line x1="40" y1="95" x2="465" y2="95"/>
+    <line x1="40" y1="145" x2="465" y2="145"/>
+    <line x1="40" y1="195" x2="465" y2="195"/>
+  </g>
+  <!-- Solid green line with square markers: Tăng trưởng -->
+  <polyline points="40,180 110,165 180,170 250,120 320,130 390,85 455,60" fill="none" stroke="#1b7a43" stroke-width="3.5"/>
+  <g fill="#1b7a43">
+    <rect x="36" y="176" width="8" height="8"/><rect x="176" y="166" width="8" height="8"/>
+    <rect x="316" y="126" width="8" height="8"/><rect x="451" y="56" width="8" height="8"/>
+  </g>
+  <!-- Dashed red line with circle markers: Suy giảm -->
+  <polyline points="40,95 110,110 180,105 250,145 320,150 390,175 455,195" fill="none" stroke="#b71c1c" stroke-width="3.5" stroke-dasharray="10,6"/>
+  <g fill="#b71c1c">
+    <circle cx="40" cy="95" r="4.5"/><circle cx="180" cy="105" r="4.5"/>
+    <circle cx="320" cy="150" r="4.5"/><circle cx="455" cy="195" r="4.5"/>
+  </g>
+  <text x="372" y="54" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1b7a43">▲ Tăng trưởng</text>
+  <text x="380" y="213" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#b71c1c">▼ Suy giảm</text>
+  <text x="40" y="242" font-family="Arial, sans-serif" font-size="12" fill="#333333">T7          T8          T9          T10          T11          T12</text>
+  <text x="250" y="24" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#222222" text-anchor="middle">BIỂU ĐỒ TĂNG TRƯỞNG CỔ PHIẾU (THÁNG 7 - THÁNG 12)</text>
+</svg>
