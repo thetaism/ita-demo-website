@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- ANTI-PATTERN: Missing lang attribute completely (WCAG 3.1.1) -->
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- ANTI-PATTERN: Empty page title (WCAG 2.4.2) -->
+  <title></title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <table class="top-utility-table">
+    <tr>
+      <td>Thứ Ba, 08/12/2026 | TP.HCM: 31°C</td>
+      <td align="right"><span style="cursor:pointer;" onclick="window.location.href='index.html'">&laquo; Quay lại trang chủ</span></td>
+    </tr>
+  </table>
+
+  <div class="site-header">
+    <div class="container header-inner">
+      <div class="header-ad-mini" onclick="openModal()">ĐĂNG KÝ VIP NGAY</div>
+      <div class="header-brand" onclick="window.location.href='index.html'">
+        <h1>TIN NHANH 247</h1>
+        <div class="slogan">BÁO ĐIỆN TỬ TỔNG HỢP - CẬP NHẬT LIÊN TỤC 24/7</div>
+      </div>
+      <div class="header-search">
+        <input type="text" id="searchInput" placeholder="Tìm bài viết...">
+        <div class="search-btn-div" onclick="doSearch()">🔍</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <div class="container nav-list">
+      <div class="nav-item" onclick="window.location.href='index.html'">Trang chủ</div>
+      <div class="nav-item" onclick="window.location.href='index.html'">Thời sự</div>
+      <div class="nav-item" onclick="window.location.href='index.html'">Kinh doanh</div>
+      <div class="nav-item" onclick="window.location.href='index.html'">Công nghệ</div>
+      <div class="nav-item" onclick="window.location.href='index.html'">Thể thao</div>
+      <div class="nav-item" onclick="window.location.href='index.html'">Đời sống</div>
+      <div class="nav-item" onclick="window.location.href='index.html'">Giải trí</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="page-grid">
+      <div class="main-col">
+        <div class="article-container">
+          <div class="breadcrumb" id="artBreadcrumb">Trang chủ &gt; Tin tức</div>
+          <!-- ANTI-PATTERN: Main article headline is a <div>, not an <h1> -->
+          <div class="article-headline" id="artTitle">Đang tải bài viết...</div>
+          <div class="article-byline" id="artMeta">Thứ Ba, 08/12/2026 | Nhóm phóng viên</div>
+          <div class="article-lead" id="artLead"></div>
+
+          <!-- ANTI-PATTERN: Missing alt attribute on main editorial image -->
+          <img id="artImage" class="article-img" src="images/metro-hcmc.svg">
+          <div class="img-caption" id="artCaption">Ảnh minh họa.</div>
+
+          <div class="article-body" id="artBody"></div>
+
+          <div style="margin-top:16px; padding-top:10px; border-top:1px solid #eeeeee; font-size:11px; color:#c0c0c0;">
+            Chia sẻ bài viết:
+            <span style="cursor:pointer; margin-left:6px;" onclick="alert('Đã chia sẻ!')">[F]</span>
+            <span style="cursor:pointer; margin-left:6px;" onclick="alert('Đã sao chép liên kết!')">[Link]</span>
+            <span style="cursor:pointer; margin-left:6px;" onclick="window.print()">[In]</span>
+          </div>
+        </div>
+
+        <!-- ANTI-PATTERN: Inaccessible comment form (no labels, visual captcha, color-only error) -->
+        <div class="comment-section">
+          <div class="widget-head">Ý KIẾN BẠN ĐỌC (2)</div>
+          <div id="commentError" class="error-msg">Vui lòng điền đúng các ô viền đỏ!</div>
+          <input type="text" id="cmtName" class="bad-input" placeholder="Tên của bạn">
+          <textarea id="cmtText" class="bad-input" rows="3" placeholder="Viết bình luận của bạn tại đây..."></textarea>
+          <div class="captcha-row">
+            <img src="images/captcha-code.svg">
+            <input type="text" id="cmtCaptcha" class="bad-input" style="margin-bottom:0;" placeholder="Nhập mã xác nhận">
+          </div>
+          <div class="bad-submit" style="width:160px;" onclick="postComment()">GỬI BÌNH LUẬN</div>
+
+          <div id="commentList" style="margin-top:14px;">
+            <div class="comment-item">
+              <div class="comment-author">Minh Tuấn • 18 phút trước</div>
+              <div class="comment-text">Thông tin rất hữu ích, mong hạ tầng sớm đồng bộ để người dân đi lại thuận tiện hơn.</div>
+            </div>
+            <div class="comment-item">
+              <div class="comment-author">Lan Anh • 42 phút trước</div>
+              <div class="comment-text">Cuối năm đường đông quá, có thêm phương tiện công cộng kết nối thì quá tốt.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-col">
+        <div class="widget">
+          <div class="widget-head">BÀI VIẾT LIÊN QUAN</div>
+          <div class="trend-item" onclick="openArticle(1)">
+            <div class="trend-num">&raquo;</div>
+            <div class="trend-text">TP.HCM mở rộng mạng lưới xe buýt điện kết nối tuyến Metro số 1</div>
+          </div>
+          <div class="trend-item" onclick="openArticle(2)">
+            <div class="trend-num">&raquo;</div>
+            <div class="trend-text">Xuất khẩu cà phê Việt Nam lập kỷ lục mới đầu tháng 12</div>
+          </div>
+          <div class="trend-item" onclick="openArticle(3)">
+            <div class="trend-num">&raquo;</div>
+            <div class="trend-text">Doanh nghiệp công nghệ ứng dụng AI vào quản lý đô thị</div>
+          </div>
+          <div class="trend-item" onclick="openArticle(5)">
+            <div class="trend-num">&raquo;</div>
+            <div class="trend-text">Cảnh báo triều cường kết hợp mưa trái mùa gây ngập cục bộ</div>
+          </div>
+        </div>
+
+        <div class="widget">
+          <div class="widget-head">QUẢNG CÁO</div>
+          <a href="#ad" onclick="openModal(); return false;">
+            <img src="images/ad-banner-final-v3.svg" style="width:100%;">
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-footer">
+    <div class="container">
+      © 2026 Tin Nhanh 247 - Trang báo tĩnh minh họa lỗi khả năng tiếp cận (Accessibility).
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="promoModal">
+    <div class="modal-box">
+      <span class="modal-close-x" onclick="closeModal()">×</span>
+      <div class="modal-title">NHẬN BẢN TIN ĐỘC QUYỀN 247!</div>
+      <div class="modal-text">Đăng ký ngay để nhận bản tin sáng mỗi ngày.</div>
+      <input type="text" id="modalEmail" class="bad-input" placeholder="Nhập email của bạn...">
+      <div class="bad-submit" onclick="submitModalEmail()">NHẬN ƯU ĐÃI NGAY</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

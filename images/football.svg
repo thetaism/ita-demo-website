@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <rect width="600" height="360" fill="#1b5e20"/>
+  <!-- Pitch lines -->
+  <rect x="30" y="30" width="540" height="300" fill="none" stroke="#a5d6a7" stroke-width="4"/>
+  <line x1="300" y1="30" x2="300" y2="330" stroke="#a5d6a7" stroke-width="4"/>
+  <circle cx="300" cy="180" r="60" fill="none" stroke="#a5d6a7" stroke-width="4"/>
+  <!-- Red jersey silhouette -->
+  <path d="M180,140 L220,120 L250,140 L240,210 L190,210 Z" fill="#d32f2f"/>
+  <polygon points="215,152 219,163 231,163 221,170 225,181 215,174 205,181 209,170 199,163 211,163" fill="#ffeb3b"/>
+  <!-- Football -->
+  <circle cx="375" cy="215" r="36" fill="#ffffff" stroke="#212121" stroke-width="3"/>
+  <polygon points="375,194 391,206 385,225 365,225 359,206" fill="#212121"/>
+  <!-- Stadium lights -->
+  <circle cx="90" cy="70" r="18" fill="#fff9c4" opacity="0.6"/>
+  <circle cx="510" cy="70" r="18" fill="#fff9c4" opacity="0.6"/>
+</svg>

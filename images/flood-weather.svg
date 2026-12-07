@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <rect width="600" height="360" fill="#455a64"/>
+  <!-- Rain clouds -->
+  <circle cx="160" cy="80" r="45" fill="#263238"/>
+  <circle cx="215" cy="75" r="55" fill="#263238"/>
+  <circle cx="280" cy="85" r="40" fill="#263238"/>
+  <circle cx="430" cy="75" r="50" fill="#263238"/>
+  <circle cx="490" cy="85" r="42" fill="#263238"/>
+  <!-- Raindrops -->
+  <g stroke="#81d4fa" stroke-width="3" stroke-linecap="round">
+    <line x1="140" y1="140" x2="130" y2="175"/>
+    <line x1="200" y1="150" x2="190" y2="185"/>
+    <line x1="260" y1="140" x2="250" y2="175"/>
+    <line x1="350" y1="130" x2="340" y2="165"/>
+    <line x1="420" y1="145" x2="410" y2="180"/>
+    <line x1="490" y1="140" x2="480" y2="175"/>
+  </g>
+  <!-- Flooded road & waves -->
+  <rect x="0" y="250" width="600" height="110" fill="#0277bd"/>
+  <path d="M0,270 Q50,255 100,270 T200,270 T300,270 T400,270 T500,270 T600,270" fill="none" stroke="#4fc3f7" stroke-width="5"/>
+  <path d="M0,310 Q50,295 100,310 T200,310 T300,310 T400,310 T500,310 T600,310" fill="none" stroke="#81d4fa" stroke-width="4"/>
+  <!-- Car silhouette in water -->
+  <path d="M210,255 L235,220 L330,220 L365,255 Z" fill="#cfd8dc"/>
+  <rect x="242" y="228" width="42" height="20" fill="#37474f"/>
+  <rect x="292" y="228" width="38" height="20" fill="#37474f"/>
+</svg>

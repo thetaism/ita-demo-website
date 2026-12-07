@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<!-- ANTI-PATTERN: Wrong language attribute (English declared for Vietnamese page) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- ANTI-PATTERN: Disables pinch-to-zoom and scaling (WCAG 1.4.4) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- ANTI-PATTERN: Generic unhelpful title -->
+  <title>Trang chủ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ANTI-PATTERN: Layout table used for top bar without role="presentation" -->
+  <table class="top-utility-table">
+    <tr>
+      <td>Thứ Ba, 08/12/2026 | TP.HCM: 31°C | Hà Nội: 20°C</td>
+      <td align="center">Vàng SJC: 86,5 triệu <span class="dot-up"></span> | USD: 25.410đ <span class="dot-down"></span></td>
+      <td align="right">
+        <!-- ANTI-PATTERN: Unlabeled select that causes immediate navigation on change (WCAG 3.2.2) -->
+        <select class="quick-jump-select" onchange="jumpCategory(this.value)" tabindex="5">
+          <option value="">-- Đi nhanh đến --</option>
+          <option value="thoi-su">Thời sự</option>
+          <option value="kinh-doanh">Kinh doanh</option>
+          <option value="cong-nghe">Công nghệ</option>
+          <option value="the-thao">Thể thao</option>
+          <option value="article.html?id=1">Bài tiêu điểm</option>
+        </select>
+        &nbsp;
+        <span style="cursor:pointer;" onclick="openModal()">Nhận bản tin</span>
+      </td>
+    </tr>
+  </table>
+
+  <!-- ANTI-PATTERN: No <header> landmark, no skip link, visual order scrambled via CSS flex order -->
+  <div class="site-header">
+    <div class="container header-inner">
+      <div class="header-ad-mini" onclick="openModal()">
+        ƯU ĐÃI VIP 50% - NHẤN VÀO ĐÂY!
+      </div>
+
+      <!-- ANTI-PATTERN: <h1> misused for site logo instead of page main heading -->
+      <div class="header-brand" onclick="window.location.href='index.html'">
+        <h1>TIN NHANH 247</h1>
+        <div class="slogan">BÁO ĐIỆN TỬ TỔNG HỢP - CẬP NHẬT LIÊN TỤC 24/7</div>
+      </div>
+
+      <div class="header-search">
+        <!-- ANTI-PATTERN: Input with no <label>, positive tabindex disrupting tab order -->
+        <input type="text" id="searchInput" placeholder="Tìm kiếm tin tức..." tabindex="2">
+        <!-- ANTI-PATTERN: Clickable div with role="button" but no tabindex or keyboard handler -->
+        <div class="search-btn-div" role="button" onclick="doSearch()">🔍</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANTI-PATTERN: No <nav>, pure divs with onclick, hover-only dropdowns, inaccessible by keyboard -->
+  <div class="nav-bar">
+    <div class="container nav-list">
+      <div class="nav-item active" onclick="filterNews('all', this)">Trang chủ</div>
+      <div class="nav-item" onclick="filterNews('thoi-su', this)">
+        Thời sự
+        <div class="dropdown-menu">
+          <div class="dropdown-link" onclick="filterNews('thoi-su', this.parentElement.parentElement); event.stopPropagation();">Chính trị - Xã hội</div>
+          <div class="dropdown-link" onclick="filterNews('thoi-su', this.parentElement.parentElement); event.stopPropagation();">Giao thông đô thị</div>
+          <div class="dropdown-link" onclick="filterNews('thoi-su', this.parentElement.parentElement); event.stopPropagation();">Môi trường</div>
+        </div>
+      </div>
+      <div class="nav-item" onclick="filterNews('kinh-doanh', this)">
+        Kinh doanh
+        <div class="dropdown-menu">
+          <div class="dropdown-link" onclick="filterNews('kinh-doanh', this.parentElement.parentElement); event.stopPropagation();">Chứng khoán</div>
+          <div class="dropdown-link" onclick="filterNews('kinh-doanh', this.parentElement.parentElement); event.stopPropagation();">Bất động sản</div>
+          <div class="dropdown-link" onclick="filterNews('kinh-doanh', this.parentElement.parentElement); event.stopPropagation();">Xuất nhập khẩu</div>
+        </div>
+      </div>
+      <div class="nav-item" onclick="filterNews('cong-nghe', this)">Công nghệ</div>
+      <div class="nav-item" onclick="filterNews('the-thao', this)">Thể thao</div>
+      <div class="nav-item" onclick="filterNews('doi-song', this)">Đời sống</div>
+      <div class="nav-item" onclick="filterNews('giai-tri', this)">Giải trí</div>
+      <!-- ANTI-PATTERN: Focusable link mistakenly hidden with aria-hidden="true" -->
+      <a href="article.html?id=1" class="nav-item" aria-hidden="true" tabindex="1">Tin đặc biệt</a>
+    </div>
+  </div>
+
+  <!-- ANTI-PATTERN: Flashing/blinking badge + auto-scrolling ticker with NO pause/stop button (WCAG 2.2.2) -->
+  <div class="ticker-wrap">
+    <div class="ticker-badge">TIN NÓNG</div>
+    <div class="ticker-track">
+      <div class="ticker-content">
+        +++ TP.HCM tăng cường 17 tuyến xe buýt điện gom khách cho Metro số 1 +++ Giá cà phê nội địa vượt mốc kỷ lục mới trong đầu tháng 12 +++ Cảnh báo triều cường dâng cao tại khu vực Nam Bộ vào chiều tối nay +++ Nhiều đại học công bố phương án tuyển sinh sớm 2027 +++
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- ANTI-PATTERN: Promotional banner image with embedded text and NO alt attribute -->
+    <div class="ad-slot">
+      <a href="#promo" onclick="openModal(); return false;" target="_blank">
+        <img src="images/ad-banner-final-v3.svg">
+      </a>
+    </div>
+
+    <!-- ANTI-PATTERN: No <main> or <aside> landmarks -->
+    <div class="page-grid">
+      <div class="main-col">
+
+        <!-- ANTI-PATTERN: Auto-advancing carousel with no pause control, missing alt text, broken heading structure -->
+        <div class="hero-box" aria-labelledby="non-existent-heading-id">
+          <div class="hero-slide active" onclick="openArticle(1)">
+            <div class="hero-img-wrap">
+              <img src="images/metro-hcmc.svg">
+              <div class="hero-overlay">
+                <span class="hero-cat">THỜI SỰ</span>
+                <div class="hero-title">TP.HCM MỞ RỘNG MẠNG LƯỚI XE BUÝT ĐIỆN KẾT NỐI TUYẾN METRO SỐ 1 DỊP CUỐI NĂM 2026</div>
+                <div class="hero-desc">Hàng chục phương tiện chạy điện mới chính thức được đưa vào vận hành nhằm giảm ùn tắc cửa ngõ phía Đông và khuyến khích người dân sử dụng giao thông công cộng.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-slide" onclick="openArticle(2)">
+            <div class="hero-img-wrap">
+              <img src="images/coffee-export.svg" alt="image">
+              <div class="hero-overlay">
+                <span class="hero-cat">KINH DOANH</span>
+                <div class="hero-title">XUẤT KHẨU CÀ PHÊ VIỆT NAM LẬP KỶ LỤC MỚI, GIÁ NÔNG SẢN BIẾN ĐỘNG MẠNH</div>
+                <div class="hero-desc">Kim ngạch xuất khẩu cà phê tăng trưởng vượt dự báo nhờ nhu cầu cao tại thị trường châu Âu và châu Á.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-slide" onclick="openArticle(3)">
+            <div class="hero-img-wrap">
+              <img src="images/ai-city.svg" alt="hinh_anh_cong_nghe.svg">
+              <div class="hero-overlay">
+                <span class="hero-cat">CÔNG NGHỆ</span>
+                <div class="hero-title">DOANH NGHIỆP CÔNG NGHỆ TRONG NƯỚC ĐẨY MẠNH ỨNG DỤNG AI VÀO QUẢN LÝ ĐÔ THỊ</div>
+                <div class="hero-desc">Hệ thống camera thông minh và phân tích dữ liệu thời gian thực giúp tối ưu điều tiết giao thông tại các thành phố lớn.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-dots">
+            <span class="c-dot active" onclick="goSlide(0); event.stopPropagation();"></span>
+            <span class="c-dot" onclick="goSlide(1); event.stopPropagation();"></span>
+            <span class="c-dot" onclick="goSlide(2); event.stopPropagation();"></span>
+          </div>
+        </div>
+
+        <!-- ANTI-PATTERN: Skipped heading levels (h1 -> h5 -> h6) -->
+        <div class="section-bar">
+          <h5>TIN TỨC MỚI NHẤT</h5>
+          <div class="filter-tabs">
+            <span class="filter-tab active" onclick="filterNews('all', this)">Tất cả</span>
+            <span class="filter-tab" onclick="filterNews('thoi-su', this)">Thời sự</span>
+            <span class="filter-tab" onclick="filterNews('kinh-doanh', this)">Kinh doanh</span>
+            <span class="filter-tab" onclick="filterNews('cong-nghe', this)">Công nghệ</span>
+            <span class="filter-tab" onclick="filterNews('the-thao', this)">Thể thao</span>
+          </div>
+        </div>
+
+        <!-- Article cards grid (populated/rendered with duplicate IDs, missing alts, ambiguous link text) -->
+        <div class="news-grid" id="newsGrid">
+          <!-- Card 1 -->
+          <div class="news-card" id="news-item" data-cat="kinh-doanh" onclick="openArticle(2)">
+            <img src="images/coffee-export.svg">
+            <div class="news-card-body">
+              <div class="meta-row">KINH DOANH • 08/12/2026 • 12 phút trước</div>
+              <h6>Xuất khẩu cà phê Việt Nam lập kỷ lục mới, giá nông sản tiếp tục biến động mạnh</h6>
+              <p>Nguồn cung toàn cầu thắt chặt khiến giá cà phê Robusta duy trì ở mức cao, mang lại doanh thu kỷ lục cho các hợp tác xã Tây Nguyên.</p>
+              <!-- ANTI-PATTERN: Ambiguous link text repeated everywhere -->
+              <a class="more-link" href="article.html?id=2" target="_blank">Xem thêm &raquo;</a>
+            </div>
+          </div>
+
+          <!-- Card 2 (Duplicate id="news-item") -->
+          <div class="news-card" id="news-item" data-cat="cong-nghe" onclick="openArticle(3)">
+            <img src="images/ai-city.svg" alt="anh minh hoa">
+            <div class="news-card-body">
+              <div class="meta-row">CÔNG NGHỆ • 08/12/2026 • 35 phút trước</div>
+              <h6>Các doanh nghiệp công nghệ trong nước đẩy mạnh ứng dụng trí tuệ nhân tạo vào quản lý đô thị</h6>
+              <p>Nhiều giải pháp phân tích hình ảnh và dự báo lưu lượng phương tiện đã được thử nghiệm thành công tại các trục đường huyết mạch.</p>
+              <a class="more-link" href="article.html?id=3">Xem thêm &raquo;</a>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="news-card" id="news-item" data-cat="the-thao" onclick="openArticle(4)">
+            <img src="images/football.svg">
+            <div class="news-card-body">
+              <div class="meta-row">THỂ THAO • 08/12/2026 • 1 giờ trước</div>
+              <h6>Đội tuyển Việt Nam tích cực chuẩn bị cho giải đấu khu vực với nhiều gương mặt trẻ</h6>
+              <p>Ban huấn luyện ưu tiên rèn chiến thuật chuyển đổi trạng thái nhanh và tăng cường thể lực trong giai đoạn tập huấn cuối cùng.</p>
+              <a class="more-link" href="article.html?id=4">Đọc tiếp &raquo;</a>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="news-card" id="news-item" data-cat="doi-song" onclick="openArticle(5)">
+            <img src="images/flood-weather.svg" alt="photo">
+            <div class="news-card-body">
+              <div class="meta-row">ĐỜI SỐNG • 08/12/2026 • 2 giờ trước</div>
+              <h6>Cảnh báo triều cường kết hợp mưa trái mùa gây ngập cục bộ nhiều tuyến đường ven sông</h6>
+              <p>Cơ quan khí tượng khuyến cáo người dân hạn chế di chuyển qua các khu vực trũng thấp vào khung giờ cao điểm chiều tối.</p>
+              <a class="more-link" href="article.html?id=5">Chi tiết &raquo;</a>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="news-card" id="news-item" data-cat="giai-tri" onclick="openArticle(6)">
+            <img src="images/music-fest.svg">
+            <div class="news-card-body">
+              <div class="meta-row">GIẢI TRÍ • 07/12/2026 • 4 giờ trước</div>
+              <h6>Lễ hội âm nhạc cuối năm tại trung tâm thành phố thu hút hàng chục nghìn khán giả</h6>
+              <p>Sân khấu ngoài trời quy tụ nhiều nghệ sĩ trong và ngoài nước với các màn trình diễn ánh sáng công nghệ cao kéo dài suốt 3 đêm.</p>
+              <a class="more-link" href="article.html?id=6">Xem thêm &raquo;</a>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="news-card" id="news-item" data-cat="thoi-su" onclick="openArticle(7)">
+            <img src="images/university.svg" alt="img_007.svg">
+            <div class="news-card-body">
+              <div class="meta-row">GIÁO DỤC • 07/12/2026 • 5 giờ trước</div>
+              <h6>Nhiều trường đại học công bố phương án tuyển sinh sớm năm 2027 với các ngành công nghệ mới</h6>
+              <p>Các phương thức đánh giá năng lực và xét tuyển kết hợp chứng chỉ quốc tế tiếp tục được điều chỉnh để tăng tính minh bạch.</p>
+              <a class="more-link" href="article.html?id=7">Tại đây &raquo;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANTI-PATTERN: Tiny non-semantic pagination divs -->
+        <div class="pagination">
+          <div class="page-btn active" onclick="alert('Đang ở trang 1')">1</div>
+          <div class="page-btn" onclick="alert('Đang tải trang 2...')">2</div>
+          <div class="page-btn" onclick="alert('Đang tải trang 3...')">3</div>
+          <div class="page-btn" onclick="alert('Trang kế tiếp')">&gt;</div>
+        </div>
+
+        <!-- ANTI-PATTERN: Fake Video Broadcast with auto-animation, NO captions, NO transcript, div controls -->
+        <div class="video-box">
+          <h4>BẢN TIN TRUYỀN HÌNH 247 (PHÁT TỰ ĐỘNG)</h4>
+          <div class="fake-player">
+            <div class="fake-player-anim" id="videoCanvas">
+              <div class="fake-player-title">▶ ĐANG PHÁT: Toàn cảnh giao thông đô thị cuối năm</div>
+              <div class="fake-player-sub">[Âm thanh &amp; hình ảnh tự động phát - Không có phụ đề]</div>
+            </div>
+          </div>
+          <div class="player-controls">
+            <div class="ctrl-icon" onclick="toggleFakeVideo()">❚❚</div>
+            <div class="ctrl-icon" onclick="alert('Đã bật/tắt tiếng')">🔊</div>
+            <div class="progress-bar"><div class="progress-fill" id="videoProgress"></div></div>
+            <span>01:14 / 03:40</span>
+          </div>
+        </div>
+
+        <!-- ANTI-PATTERN: Color-only chart image with no meaningful alt text or data table equivalent -->
+        <div class="chart-box">
+          <div class="widget-head">BIỂU ĐỒ CHỨNG KHOÁN &amp; TĂNG TRƯỞNG</div>
+          <img src="images/vnindex-chart.svg" style="width:100%;">
+          <div class="chart-note">Lưu ý: Đường màu xanh thể hiện nhóm cổ phiếu tăng trưởng, đường màu đỏ thể hiện nhóm suy giảm. Bấm <a href="article.html?id=2" style="color:#b8b8b8;">vào đây</a> để xem báo cáo đầy đủ.</div>
+        </div>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="side-col">
+
+        <!-- Trending Widget -->
+        <div class="widget">
+          <div class="widget-head">ĐỌC NHIỀU NHẤT</div>
+          <div class="trend-item" onclick="openArticle(1)">
+            <div class="trend-num">1</div>
+            <div class="trend-text">TP.HCM mở rộng mạng lưới xe buýt điện kết nối tuyến Metro số 1</div>
+          </div>
+          <div class="trend-item" onclick="openArticle(5)">
+            <div class="trend-num">2</div>
+            <div class="trend-text">Cảnh báo triều cường kết hợp mưa trái mùa gây ngập nhiều tuyến đường</div>
+          </div>
+          <div class="trend-item" onclick="openArticle(2)">
+            <div class="trend-num">3</div>
+            <div class="trend-text">Xuất khẩu cà phê Việt Nam lập kỷ lục mới đầu tháng 12</div>
+          </div>
+          <div class="trend-item" onclick="openArticle(4)">
+            <div class="trend-num">4</div>
+            <div class="trend-text">Đội tuyển Việt Nam triệu tập nhiều gương mặt trẻ chuẩn bị giải khu vực</div>
+          </div>
+          <div class="trend-item" onclick="openArticle(7)">
+            <div class="trend-num">5</div>
+            <div class="trend-text">Các trường đại học công bố phương án tuyển sinh sớm năm 2027</div>
+          </div>
+        </div>
+
+        <!-- ANTI-PATTERN: Data table with NO <th>, NO <caption>, color-only status indicators -->
+        <div class="widget">
+          <div class="widget-head">GIÁ VÀNG &amp; TỶ GIÁ HÔM NAY</div>
+          <table class="market-table">
+            <tr>
+              <td>Loại</td>
+              <td>Mua vào</td>
+              <td>Bán ra</td>
+              <td>Xu hướng</td>
+            </tr>
+            <tr>
+              <td>Vàng SJC</td>
+              <td>84.000</td>
+              <td>86.500</td>
+              <td align="center"><span class="dot-up"></span></td>
+            </tr>
+            <tr>
+              <td>Vàng nhẫn 9999</td>
+              <td>83.200</td>
+              <td>84.700</td>
+              <td align="center"><span class="dot-up"></span></td>
+            </tr>
+            <tr>
+              <td>USD (VCB)</td>
+              <td>25.160</td>
+              <td>25.410</td>
+              <td align="center"><span class="dot-down"></span></td>
+            </tr>
+            <tr>
+              <td>EUR (VCB)</td>
+              <td>26.310</td>
+              <td>27.490</td>
+              <td align="center"><span class="dot-down"></span></td>
+            </tr>
+          </table>
+          <div style="font-size:10px; color:#cccccc; margin-top:6px;">
+            Chấm xanh: tăng giá | Chấm đỏ: giảm giá
+          </div>
+        </div>
+
+        <!-- ANTI-PATTERN: Unlabeled form, placeholder-only, visual-only CAPTCHA, color-only errors -->
+        <div class="widget">
+          <div class="widget-head">ĐĂNG KÝ NHẬN TIN NÓNG</div>
+          <div style="font-size:11px; color:#bbbbbb; margin-bottom:8px;">
+            Điền thông tin bên dưới. Các ô có viền đỏ là nhập sai.
+          </div>
+          <div id="subError" class="error-msg">Thông tin không hợp lệ!</div>
+          <input type="text" id="subName" class="bad-input" placeholder="Họ và tên *" tabindex="4">
+          <input type="text" id="subEmail" class="bad-input" placeholder="Địa chỉ email *" tabindex="3">
+          <div class="captcha-row">
+            <img src="images/captcha-code.svg">
+            <input type="text" id="subCaptcha" class="bad-input" style="margin-bottom:0;" placeholder="Nhập mã hình bên">
+          </div>
+          <div class="bad-submit" onclick="submitNewsletter()">ĐĂNG KÝ NGAY</div>
+        </div>
+
+        <!-- ANTI-PATTERN: Quick poll built with spans & unlabeled radio inputs -->
+        <div class="widget">
+          <div class="widget-head">THĂM DÒ Ý KIẾN</div>
+          <div style="font-size:12px; color:#666; margin-bottom:8px;">
+            Bạn có dự định sử dụng Metro và xe buýt điện để đi làm hằng ngày không?
+          </div>
+          <div class="poll-option"><input type="radio" name="poll" value="1"> Có, chắc chắn sẽ đi thường xuyên</div>
+          <div class="poll-option"><input type="radio" name="poll" value="2"> Thỉnh thoảng vào cuối tuần</div>
+          <div class="poll-option"><input type="radio" name="poll" value="3"> Chưa tiện tuyến gần nhà</div>
+          <div class="bad-submit" style="margin-top:8px;" onclick="submitPoll()">BIỂU QUYẾT</div>
+          <div id="pollResult" style="font-size:10px; color:#c0c0c0; margin-top:6px;"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ANTI-PATTERN: No <footer> landmark, terrible text contrast, empty icon links -->
+  <div class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div style="font-weight:bold; margin-bottom:6px;">BÁO ĐIỆN TỬ TIN NHANH 247</div>
+        <div>Cơ quan chủ quản: Tập đoàn Truyền thông Mẫu Việt Nam (Nội dung giả lập phục vụ kiểm thử).</div>
+        <div>Địa chỉ: Quận 1, TP. Hồ Chí Minh. Điện thoại: (028) 3800 0247.</div>
+      </div>
+      <div class="footer-col">
+        <div style="font-weight:bold; margin-bottom:6px;">LIÊN KẾT NHANH</div>
+        <div>
+          <a href="#">Điều khoản</a> | <a href="#">Bảo mật</a> | <a href="#">Quảng cáo</a> | <a href="#">Liên hệ</a>
+        </div>
+        <!-- ANTI-PATTERN: Empty/cryptic icon links with no aria-label -->
+        <div class="social-icons">
+          <a href="#" class="social-icon-link"></a>
+          <a href="#" class="social-icon-link">f</a>
+          <a href="#" class="social-icon-link">y</a>
+          <a href="#" class="social-icon-link">t</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div style="font-weight:bold; margin-bottom:6px;">BẢN QUYỀN</div>
+        <div>© 2026 Tin Nhanh 247. Toàn bộ nội dung bài viết chỉ mang tính minh họa cho trang web tin tức tĩnh.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANTI-PATTERN: Inaccessible popup modal (no role="dialog", no focus trap, no Esc close, tiny X span) -->
+  <div class="modal-backdrop" id="promoModal">
+    <div class="modal-box">
+      <span class="modal-close-x" onclick="closeModal()">×</span>
+      <div class="modal-title">NHẬN BẢN TIN ĐỘC QUYỀN 247!</div>
+      <div class="modal-text">Đăng ký ngay để không bỏ lỡ tin tức nóng hổi mỗi sáng và nhận ưu đãi giảm 50% gói thành viên đọc báo không quảng cáo.</div>
+      <input type="text" id="modalEmail" class="bad-input" placeholder="Nhập email của bạn...">
+      <div class="bad-submit" onclick="submitModalEmail()">NHẬN ƯU ĐÃI NGAY</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

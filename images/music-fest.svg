@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="stage" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a148c"/>
+      <stop offset="50%" stop-color="#880e4f"/>
+      <stop offset="100%" stop-color="#1a237e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#stage)"/>
+  <!-- Stage beams -->
+  <polygon points="100,0 240,360 150,360" fill="#ff4081" opacity="0.25"/>
+  <polygon points="300,0 380,360 220,360" fill="#00e5ff" opacity="0.25"/>
+  <polygon points="500,0 450,360 360,360" fill="#ffea00" opacity="0.25"/>
+  <!-- Music notes -->
+  <circle cx="250" cy="180" r="16" fill="#fff"/>
+  <rect x="262" y="105" width="7" height="75" fill="#fff"/>
+  <circle cx="330" cy="165" r="16" fill="#fff"/>
+  <rect x="342" y="90" width="7" height="75" fill="#fff"/>
+  <polygon points="262,105 349,90 349,105 262,120" fill="#fff"/>
+  <!-- Crowd silhouette -->
+  <path d="M0,360 L0,295 Q40,275 80,295 T160,290 T240,300 T320,285 T400,298 T480,288 T560,295 L600,290 L600,360 Z" fill="#120024"/>
+</svg>

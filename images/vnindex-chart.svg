@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 260">
+  <rect width="500" height="260" fill="#ffffff" stroke="#eeeeee"/>
+  <!-- Grid lines -->
+  <g stroke="#f0f0f0" stroke-width="1">
+    <line x1="40" y1="40" x2="470" y2="40"/>
+    <line x1="40" y1="90" x2="470" y2="90"/>
+    <line x1="40" y1="140" x2="470" y2="140"/>
+    <line x1="40" y1="190" x2="470" y2="190"/>
+  </g>
+  <!-- Color-only lines with no legend labels, purely red vs green -->
+  <polyline points="40,180 110,165 180,170 250,120 320,130 390,85 460,60" fill="none" stroke="#2ecc71" stroke-width="4"/>
+  <polyline points="40,95 110,110 180,105 250,145 320,150 390,175 460,195" fill="none" stroke="#e74c3c" stroke-width="4"/>
+  <text x="40" y="235" font-family="Arial" font-size="11" fill="#bbbbbb">T7       T8       T9       T10       T11       T12</text>
+  <text x="250" y="22" font-family="Arial" font-size="13" fill="#cccccc" text-anchor="middle">BIỂU ĐỒ TĂNG TRƯỞNG (XANH: TĂNG / ĐỎ: GIẢM)</text>
+</svg>
